@@ -14,3 +14,5 @@ grant create synonym, create database link, resource to hr;
 -- luego de creado el usuario hr, crear una conexion con el usuario
 
 -- nota importante: se requieren permisos de sysdba para otorgar a hr
+
+undefine pwd_hr
