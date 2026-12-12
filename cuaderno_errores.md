@@ -16,7 +16,9 @@ En la semana 8 el repaso se hace solo con este archivo.
 
 | Fecha | Fuente | Tema | Mi respuesta | Correcta | Por qué fallé |
 |---|---|---|---|---|---|
-| | | | | | |
+| 2026-12-11 | Quiz día 1 | S1 · DESCRIBE | DESC es DDL | Comando de SQL*Plus/SQL Developer, no SQL | Concepto: confundí DESC (DESCRIBE) con DESC de ORDER BY (descendente) |
+| 2026-12-11 | Ejercicio E09 | S1 · Alias | `as Pago mensual total` | `as "Pago mensual total"` | Trampa: alias con espacios necesita comillas dobles |
+| 2026-12-11 | Ejercicio E18 | S1 · Concatenación | Consulté EMPLOYEES sin department_name | DEPARTMENTS, 27 filas | Lectura: no leí bien la tabla ni el formato pedido |
 
 ## Resumen por tema
 Actualizar cada sábado después del simulacro.
