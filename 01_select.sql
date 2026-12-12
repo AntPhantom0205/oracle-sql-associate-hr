@@ -95,9 +95,10 @@ from employees;
 select employee_id, last_name, salary * 12 as "Salario Anual"
 from employees;
 --Errores 
-SELECT employee_id, last_name, --Falta la coma
-sal -- No existe Sal la columna es Salary
-12 ANNUAL SALARY -- el nombre esta mal as "Salario Anual"
+--   1) Falta la coma despues de last_name
+--   2) x no es un operador: se multiplica con *
+--   3) ANNUAL SALARY es un alias con espacio sin comillas dobles
+--   (ademas, la columna se llama salary, no sal)
 -- ---------- E. Literales y concatenación ----------
 
 -- E16. Una columna "Detalle" con el formato: King trabaja como AD_PRES
@@ -116,9 +117,10 @@ from employees;
 --      " Department's Manager Id: " y el manager_id.
 --      Esperado: 27 filas; 'Administration Department's Manager Id: 200';
 --      Treasury termina en 'Manager Id: ' (¿qué pasó con el NULL?).
-select department_name  || q'[Department's Manager ID:]' || manager_id
+select department_name  || q'[Department's Manager ID:]' || manager_id as "Departamento"
 from departments;
--- R/ El null desaparece esto porque en las notas el null se elimina.
+-- R/ El NULL desaparece porque || ignora el NULL (a diferencia de + - * /,
+--    que devuelven NULL). Treasury queda: 'Treasury Department's Manager Id: '
 
 -- E19. Desde DUAL, el texto O'Connell, primero con apóstrofo doble
 --      y luego con el operador q usando { }.
