@@ -462,3 +462,284 @@ where commission_pct > .2 OR salary > 20000;
 select department_id, commission_pct
 from employees
 where department_id = 80 and commission_pct >= .3;
+
+-- =============================================================
+-- DÍA 3 (13 dic): ORDER BY, FETCH/OFFSET y variables de sustitucion
+-- =============================================================
+
+-- ---------- A. ORDER BY ----------
+
+-- O01. last_name y hire_date, del más antiguo al más reciente.
+--      Esperado: primera fila De Haan (13/01/2001); últimas Banda y Kumar (21/04/2008).
+select last_name, hire_date
+from employees
+order by hire_date asc;
+
+-- O02. last_name y salary, de mayor a menor salario.
+--      Esperado: primera King 24000; última Olson 2100.
+select last_name, salary
+from employees
+order by salary desc;
+
+-- O03. last_name y salary*12 con alias anual, ordenado por el alias de mayor a menor.
+--      Esperado: King 288000 primero.
+select last_name, salary * 12 as anual
+from employees
+order by anual desc;
+
+-- O04. last_name, job_id, salary ordenado por POSICIÓN: 3 DESC, luego 1.
+--      Esperado: King; después De Haan antes que Kochhar (empatan en 17000).
+select last_name, job_id, salary
+from employees
+order by salary desc
+order by 3 desc, 1;
+
+-- O05. department_id, last_name, salary ordenado por depto ASC y salario DESC.
+--      Esperado: Whalen (10), Hartstein (20, 13000), Fay (20, 6000)…
+--      última fila: Grant (depto NULL).
+select department_id as depto, last_name, salary as salario
+from employees
+order by depto asc, salario desc;
+
+-- O06. last_name y commission_pct:
+--      a) ordenado ASC  → los 72 NULL al final
+--      b) ordenado DESC → los 72 NULL al principio
+--      c) DESC NULLS LAST → primera fila Russell .4
+--a
+select last_name, commission_pct
+from employees
+order by commission_pct; -- Por defecto
+--b
+select last_name, commission_pct
+from employees
+order by commission_pct desc;
+--c
+select last_name, commission_pct
+from employees
+order by commission_pct desc nulls last;
+
+-- O07. Solo last_name, ordenado por salary DESC (sin mostrar el salario).
+--      Esperado: King primero, sin error.
+select last_name 
+from employees
+order by salary desc;
+
+-- O08. PREDICE: SELECT DISTINCT job_id FROM employees ORDER BY salary;
+--      Esperado: ORA-01791. Explica por qué en un -- R/.
+select distinct job_id 
+from employees
+order by salary;
+-- R/ ORA-01791:este error se debe porque con DISTINCT solo se puede ordenar 
+--por columnas del SELECT. DISTINCT junta varias filas en una 
+--(ej. los 30 SA_REP) y Oracle no sabe cuál de sus salarios usar para ordenar
+--esa fila.
+
+-- O09. PREDICE: SELECT last_name, salary FROM employees ORDER BY 3;
+--      Esperado: ORA-01785.
+select last_name, salary
+from employees
+order by 3;
+
+-- O10. last_name y salary*12 con alias "Anual". Ordena primero por Anual (sin comillas)
+--      y después por "Anual" (con comillas).
+--      Esperado: ORA-00904 y después funciona.
+select last_name, salary * 12 as "Anual"
+from employees
+order by Anual;
+
+select last_name, salary * 12 as "Anual"
+from employees
+order by "Anual";
+
+-- O11. Empleados del depto 60 ordenados por salario de mayor a menor.
+--      Esperado: 5 filas: Hunold 9000, Ernst 6000, Austin 4800, Pataballa 4800,
+--Lorentz 4200.
+select last_name, department_id, salary
+from employees
+where department_id = 60
+order by salary desc;
+
+-- O12. Todos los apellidos en orden alfabético.
+--      Esperado: primeros Abel, Ande, Atkinson; último Zlotkey.
+select last_name
+from employees
+order by last_name asc;
+
+-- ---------- B. FETCH / OFFSET / ROWNUM ----------
+
+-- F01. Los 5 salarios más altos (last_name, salary) con FETCH ... ONLY.
+--      Esperado: King, Kochhar, De Haan, Russell, Partners.
+select last_name, salary
+from employees
+order by salary desc
+fetch first 5 rows only;
+
+-- F02. Top 2 salarios: primero con ONLY y después con WITH TIES.
+--      Esperado: 2 filas y 3 filas.
+select last_name, salary
+from employees
+order by salary desc
+fetch first 2 rows only;
+
+select last_name, salary
+from employees
+order by salary desc
+fetch first 2 rows with ties;
+
+-- F03. Top 11 salarios: primero con ONLY y después con WITH TIES.
+--      Esperado: 11 filas y 13 filas. ¿Qué salario empata en la fila 11?
+select last_name, salary
+from employees
+order by salary desc
+fetch first 11 rows only;
+
+select last_name, salary
+from employees
+order by salary desc
+fetch first 11 rows with ties;
+--R/ Empatan 3 Raphaely, Abel, Cambrault
+
+-- F04. Salarios en las posiciones 6 a 10 (OFFSET + FETCH NEXT).
+--      Esperado: Hartstein, Greenberg, Higgins, Errazuriz, Ozer.
+select last_name
+from employees
+order by salary desc
+offset 5 rows fetch next 5 row only;
+
+-- F05. El 10 % de los empleados con mayor salario.
+--      Esperado: 11 filas (¿por qué no 10?).
+select last_name, salary
+from employees
+order by salary desc
+fetch next 10 percent rows only;
+--R/ 10% de 107 = 10.7. percent siempre redondea hacia arriba: 11 filas.
+
+-- F06. Ordenado por employee_id, sáltate las primeras 100 filas (OFFSET sin FETCH).
+--      Esperado: 7 filas (employee_id 200 al 206).
+select employee_id
+from employees
+order by employee_id
+offset 100 rows;
+
+-- F07. Lo mismo con OFFSET 200 ROWS.
+--      Esperado: 0 filas, sin error.
+select employee_id
+from employees
+order by employee_id
+offset 200 rows;
+
+-- F08. El empleado contratado más recientemente, con empates.
+--      Esperado: 2 filas (Banda y Kumar, 21/04/2008).
+select last_name, hire_date
+from employees
+order by hire_date desc
+fetch first 1 row with ties;
+
+-- F09. Paginación: página 3 de 10 filas por página, ordenado por employee_id.
+--      Esperado: employee_id 120 al 129.
+select employee_id, last_name
+from employees
+order by employee_id
+offset 20 rows fetch next 10 rows only;
+-- R/ Sin ORDER BY también dio 120-129, pero por suerte (orden físico de inserción).
+--    Paginar sin ORDER BY no garantiza qué filas salen.
+
+-- F10. PREDICE y luego ejecuta:
+--      SELECT last_name, salary FROM employees WHERE ROWNUM <= 5 ORDER BY salary DESC;
+--      Compara con F01. Esperado: 5 filas que NO son el top 5
+--      (en HR suelen salir los empleados 100–104). Explica por qué.
+SELECT last_name, salary FROM employees WHERE ROWNUM <= 5 ORDER BY salary DESC;
+--R/ rownum se asigna antes del order by: Oracle toma las primeras 5 filas que 
+--lee (100-104) y después las ordena. No es el top 5. Para un top N se usa fetch.
+
+-- F11. PREDICE: SELECT last_name FROM employees WHERE ROWNUM > 1;
+--      Esperado: 0 filas. Explica por qué.
+select last_name
+from employees
+where rownum > 1;
+--R/ 0 filas. La primera fila candidata recibe ROWNUM 1, no cumple > 1 y se 
+--descarta. La siguiente vuelve a recibir 1 
+--(rownum solo avanza cuando una fila pasa).Ninguna llega a 2.
+
+-- ---------- C. Variables de sustitución (ejecutar con F5) ----------
+
+-- V01. Busca un empleado por employee_id con &emp_id. Escribe 101.
+--      Esperado: Kochhar.
+select last_name, employee_id
+from employees
+where employee_id = &emp_id;
+
+-- V02. Busca por job_id con '&puesto' (CON comillas en la consulta). Escribe IT_PROG.
+--      Esperado: 5 filas.
+select last_name, job_id
+from employees
+where job_id = '&puesto';
+
+-- V03. Lo mismo SIN comillas en la consulta: job_id = &puesto.
+--      a) Escribe IT_PROG   → Esperado: ORA-00904
+--      b) Escribe 'IT_PROG' → Esperado: 5 filas
+select last_name, job_id
+from employees 
+where job_id = &puesto;
+
+select last_name, job_id
+from employees
+where job_id = '&puesto';
+
+-- V04. Contratados después de una fecha: hire_date > DATE '&fecha'.
+--      Escribe 2007-12-31. Esperado: 11 filas.
+select last_name, hire_date
+from employees
+where hire_date > date '&fecha';
+
+-- V05. SELECT employee_id, last_name, &&columna FROM employees ORDER BY &columna;
+--      Escribe salary. Ejecútala DOS veces. Esperado: pregunta UNA sola vez.
+--      Después ejecuta UNDEFINE columna y córrela de nuevo: vuelve a preguntar.
+select employee_id, last_name, &&columna
+from employees 
+order by &columna;
+undefine columna
+--R/ Solo pregunta 1 vez, con Undefine borra el valor que se tenia guardado en
+--columna.
+
+-- V06. DEFINE dept = 80, y luego consulta los empleados de &dept.
+--      Esperado: 34 filas, sin preguntar. Ejecuta DEFINE solo para ver la lista.
+--      Termina con UNDEFINE dept.
+define dept = 80
+define
+select department_id, last_name
+from employees
+where department_id = &dept;
+undefine dept
+
+-- V07. SET VERIFY ON, ejecuta V01 de nuevo y copia aquí las líneas old/new.
+--      Después SET VERIFY OFF.
+set verify on
+select last_name, employee_id
+from employees
+where employee_id = &emp_id;
+-- Salida:
+-- old:select last_name, employee_id from employees where employee_id = &emp_id
+-- new:select last_name, employee_id from employees where employee_id = 101
+set verify off
+
+-- V08. PREDICE: SELECT 'R&D' FROM dual;  → ¿pide un valor?
+--      Después: SET DEFINE OFF, repite, y SET DEFINE ON.
+--      Esperado: primero pregunta por D; con DEFINE OFF muestra R&D.
+select 'R&D' from dual;
+--R/ El valor de D.
+set define off
+select 'R&D' from dual;
+-- > R&D
+set define on
+--R/ Con DEFINE OFF el & se toma como texto. Hay que volver a encenderlo
+--   o las siguientes variables (V09) se envían tal cual y dan ORA-00911.
+
+-- V09. Una sola consulta con 3 variables: depto (&dept), salario mínimo (&sal)
+--      y columna de orden (&orden). Usa 50, 3000 y last_name.
+--      Esperado: 25 filas; primera Bell.
+select department_id, salary, last_name
+from employees
+where department_id = &dept
+and salary >= &sal
+order by &orden;

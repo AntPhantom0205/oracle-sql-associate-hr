@@ -25,6 +25,12 @@ En la semana 8 el repaso se hace solo con este archivo.
 | 2026-12-12 | Ejercicio W18 | S1 · NOT IN | Expliqué con OR | NOT IN = AND de <> | Concepto: NOT IN se convierte en AND; con NULL da UNKNOWN |
 | 2026-12-12 | Ejercicio W25 | S1 · LIKE | Creí que _ buscaba un guion bajo | _ = comodín de 1 carácter | Concepto: para _ o % literal hace falta ESCAPE |
 | 2026-12-12 | Ejercicios W12, W25, W32 | S1 · Sintaxis | Faltó ; o WHERE | Consulta completa | Lectura: revisar FROM, WHERE y ; antes de dar una consulta por buena |
+| 2026-12-13 | Ejercicios F06, F07, F09 | S1 · FETCH/OFFSET | Paginé sin ORDER BY | ORDER BY + OFFSET/FETCH | Concepto: sin ORDER BY las filas no están garantizadas; me salió bien por suerte |
+| 2026-12-13 | Ejercicio F08 | S1 · WITH TIES | FETCH FIRST 2 ROWS WITH TIES | FETCH FIRST 1 ROW WITH TIES | Lectura: usé un dato que ya sabía; el "más reciente" es 1 fila + empates |
+| 2026-12-13 | Ejercicio O04 | S1 · ORDER BY posición | Ordené por columna y usé FETCH | ORDER BY 3 DESC, 1 | Lectura: no hice lo que pedía el enunciado |
+| 2026-12-13 | Ejercicio V08 | S1 · Variables | No volví a SET DEFINE ON | SET DEFINE ON al terminar | Trampa: DEFINE OFF apaga la sustitución para todo lo que sigue (V09 dio ORA-00911) |
+| 2026-12-13 | Ejercicio V06 | S1 · Variables | define dep / &dept | Mismo nombre en ambos | Lectura: nombres de variable distintos, por eso preguntó |
+| 2026-12-13 | Ejercicio F10 | S1 · ROWNUM | No expliqué el orden | ROWNUM antes de ORDER BY | Concepto: ROWNUM filtra antes de ordenar; no sirve para top N |
 ## Resumen por tema
 Actualizar cada sábado después del simulacro.
 
