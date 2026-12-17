@@ -31,9 +31,24 @@ En la semana 8 el repaso se hace solo con este archivo.
 | 2026-12-13 | Ejercicio V08 | S1 · Variables | No volví a SET DEFINE ON | SET DEFINE ON al terminar | Trampa: DEFINE OFF apaga la sustitución para todo lo que sigue (V09 dio ORA-00911) |
 | 2026-12-13 | Ejercicio V06 | S1 · Variables | define dep / &dept | Mismo nombre en ambos | Lectura: nombres de variable distintos, por eso preguntó |
 | 2026-12-13 | Ejercicio F10 | S1 · ROWNUM | No expliqué el orden | ROWNUM antes de ORDER BY | Concepto: ROWNUM filtra antes de ordenar; no sirve para top N |
-## Resumen por tema
+| 2026-12-16 | Simulacro S1 s9 | S1 · Precedencia AND/OR | 1 fila | 3 filas | Concepto: creí que el AND filtra primero y el OR trabaja con lo que queda. La precedencia solo pone paréntesis; cada fila se evalúa completa |
+| 2026-12-16 | Simulacro S1 s30 | S1 · Lógica con NULL | 2 filas | 4 filas | Concepto: hay que evaluar fila por fila con T/F/U; con OR basta una T |
+| 2026-12-16 | Simulacro S1 s16 | S1 · Alias en WHERE | Funciona | ORA-00904 | Memoria: ya lo sabía (W09). FROM → WHERE → SELECT → ORDER BY |
+| 2026-12-16 | Simulacro S1 s19 | S1 · Alias | AS 'Nombre' | AS "Nombre Completo" | Memoria: comillas simples = texto; dobles = alias |
+| 2026-12-16 | Simulacro S1 s20 | S1 · Fechas | 1 de marzo | 2 de marzo | Trampa: conté febrero con 30 días; fecha + n son días reales |
+| 2026-12-16 | Simulacro S1 s21 | S1 · Fechas | 30 | 28 | Trampa: fecha - fecha = días reales del mes de inicio |
+| 2026-12-16 | Simulacro S1 s22 | S1 · Operador q | It's[ ok] | It's ok | Concepto: los delimitadores de q no aparecen en el resultado |
+| 2026-12-16 | Simulacro S1 s26 | S1 · Variables | VERIFY evita que && guarde | VERIFY solo muestra old/new | Concepto: VERIFY = ver; DEFINE = funcionar |
+| 2026-12-16 | Quiz funciones c5 | S2 · LENGTH | 0 | NULL | Trampa: en Oracle '' = NULL |
+| 2026-12-16 | Quiz funciones c8 | S2 · TRIM | C | ORA-30001 | Concepto: TRIM acepta un solo carácter; LTRIM/RTRIM aceptan un conjunto |
+| 2026-12-16 | Quiz funciones c10 | S2 · REPLACE | BANANA | BXXA | Concepto: REPLACE cambia todas las apariciones |
+| 2026-12-16 | Quiz funciones c14 | S2 · UPPER + = | 4 | 3 | Lectura: = compara el texto completo; Anabel no es Ana |
 Actualizar cada sábado después del simulacro.
+| 2026-12-16 | Ejercicio C17 | S2 · REPLACE | replace(phone, '-', '.') | replace(phone, '.', '-') | Lectura: REPLACE(texto, busco, pongo); invertí los argumentos |
+| 2026-12-16 | Ejercicio C12 | S2 · INSTR | Sin LOWER | instr(lower(last_name), 'ss') | Lectura: "sin importar mayúsculas" = función sobre la columna |
+| 2026-12-16 | Ejercicio C08 | Sintaxis | Faltó ; | Terminar cada consulta con ; | Lectura (3.ª vez: W12, F07, C08): probar el archivo con F5 antes del commit |
 
 | Tema | Errores | Último error | ¿Dominado? |
 |---|---|---|---|
-| | | | |
+| Simulacro S1 (16 dic) | 22/30 (73 %), ~18/30 sin suerte | Precedencia AND/OR y lógica con NULL | No |
+| Refuerzo S1 + funciones (16 dic) | 14/14 (100 %), con el método fila por fila | Precedencia y NULL corregidos | En progreso |
