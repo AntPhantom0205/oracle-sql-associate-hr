@@ -47,8 +47,20 @@ Actualizar cada sábado después del simulacro.
 | 2026-12-16 | Ejercicio C17 | S2 · REPLACE | replace(phone, '-', '.') | replace(phone, '.', '-') | Lectura: REPLACE(texto, busco, pongo); invertí los argumentos |
 | 2026-12-16 | Ejercicio C12 | S2 · INSTR | Sin LOWER | instr(lower(last_name), 'ss') | Lectura: "sin importar mayúsculas" = función sobre la columna |
 | 2026-12-16 | Ejercicio C08 | Sintaxis | Faltó ; | Terminar cada consulta con ; | Lectura (3.ª vez: W12, F07, C08): probar el archivo con F5 antes del commit |
-
+| 2026-12-17 | Simulacro S1-B b4 | S1 · Comparación | Kim y Bob | Bob | Lectura: 3000 > 3000 es FALSE |
+| 2026-12-17 | Simulacro S1-B b6 | S1 · NOT con NULL | 1 | 2 | Concepto: NOT F = T (Lee y Bob); NOT U = U |
+| 2026-12-17 | Simulacro S1-B b13 | S1 · ORDER BY NULL | Lee o Bob | Max | Concepto: ASC pone los NULL al final |
+| 2026-12-17 | Simulacro S1-B b16 | S1 · Alias en ORDER BY | Error | 2 filas | Trampa al revés: el alias sí sirve en ORDER BY; vi una trampa que no existía |
+| 2026-12-17 | Simulacro S1-B b21 | S2 · TRIM | Kim | im | Concepto: TRIM quita todas las repeticiones del extremo |
+| 2026-12-17 | Simulacro S1-B b24 | S2 · CONCAT con NULL | NULL | Kim | Concepto: CONCAT igual que ||, ignora NULL |
+| 2026-12-17 | Simulacro S1-B b27 | S1 · = NULL | DISTINCT fuera de lugar | = NULL es válido | Repetido (2.ª vez): = NULL no es error de sintaxis |
+| 2026-12-17 | Simulacro S1-B b28 | S1 · Variables | Pide el valor | No pide; error en el servidor | Repetido (2.ª vez): DEFINE OFF apaga la sustitución |
+| 2026-12-17 | Simulacro S1-B b29 | S1 · ROWNUM | Siempre el top 2 | 2 cualesquiera | Repetido (2.ª vez): ROWNUM se asigna antes de ORDER BY |
+| 2026-12-17 | Simulacro S1-B b30 | S1 · NULL con AND | 3 | 2 | Concepto: Max dept NULL, U AND T = U |
+| 2026-12-17 | Ejercicio N07 | S2 · ROUND | trunc(salary,-2)*12 | round(salary*12,-3) | Concepto: función, nivel y orden equivocados |
+| 2026-12-17 | Ejercicios N03, N04, D09 | Sintaxis | Faltó ; / coma sobrante | Probar con F5 | Lectura (6.ª vez): F5 obligatorio antes del commit |
 | Tema | Errores | Último error | ¿Dominado? |
 |---|---|---|---|
 | Simulacro S1 (16 dic) | 22/30 (73 %), ~18/30 sin suerte | Precedencia AND/OR y lógica con NULL | No |
 | Refuerzo S1 + funciones (16 dic) | 14/14 (100 %), con el método fila por fila | Precedencia y NULL corregidos | En progreso |
+| Simulacro S1-B (17 dic) | 20/30 (67 %) | NULL (4), repetidos (3), lectura (2), trampa inexistente (1) | No |
