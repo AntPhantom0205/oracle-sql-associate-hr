@@ -59,8 +59,22 @@ Actualizar cada sábado después del simulacro.
 | 2026-12-17 | Simulacro S1-B b30 | S1 · NULL con AND | 3 | 2 | Concepto: Max dept NULL, U AND T = U |
 | 2026-12-17 | Ejercicio N07 | S2 · ROUND | trunc(salary,-2)*12 | round(salary*12,-3) | Concepto: función, nivel y orden equivocados |
 | 2026-12-17 | Ejercicios N03, N04, D09 | Sintaxis | Faltó ; / coma sobrante | Probar con F5 | Lectura (6.ª vez): F5 obligatorio antes del commit |
+| 2026-12-18 | Espiral 1 e3, e5 | S2 · FLOOR/CEIL | 0 y 4 | -1 y 5 | Concepto: FLOOR baja y CEIL sube en la recta; cualquier decimal cuenta |
+| 2026-12-18 | Espiral 1 e11 | S2 · TRUNC fecha | 2026-09-01 | 2026-01-01 | Lectura: YEAR = 1 de enero; MONTH = día 1 del mes |
+| 2026-12-18 | Espiral 1 f5 | S1 · Literales | Part:Gear… | Part: Gear… | Lectura: el espacio estaba dentro de 'Part: ' |
+| 2026-12-18 | Espiral 1 f7 | S1 · Alias en WHERE | Funciona | Falla | Repetido (4.ª vez): FROM → WHERE → SELECT |
+| 2026-12-18 | Espiral 1 f12 | S1 · Literales | Falla | 4 filas con 'OK' | Concepto: un literal se repite en cada fila |
+| 2026-12-18 | Espiral 1 x1 | S1 · = NULL | Error de sintaxis | 0 filas | Repetido (4.ª vez): ver tarjeta t1 cada día |
+| 2026-12-18 | Espiral 1 x2 | S1 · DISTINCT NULL | 4 | 3 | Repetido (2.ª vez): el NULL es una fila; no hay dos 10 distintos |
+| 2026-12-18 | Quiz conversión v2 | S2 · TO_CHAR Month | 3 | 9 | Repetido de K05: sin fm hay relleno hasta 9 |
+| 2026-12-18 | Quiz conversión v4 | S2 · TO_CHAR número | ### | ' $1,234.50' | Concepto: # solo si sobran dígitos enteros; 1234 cabe en 9,999 |
+| 2026-12-18 | Quiz conversión v6 | S2 · PR / MI | 25- | <25> | Memoria: PR = < >; MI = menos a la derecha |
+| 2026-12-18 | Quiz conversión v7 | S2 · TO_NUMBER | 1234 | Falla | Repetido de K14: con coma hace falta el formato |
+| 2026-12-18 | Quiz conversión v14 | S2 · fx | Funciona | Falla | Repetido de K18: fx = coincidencia exacta |
 | Tema | Errores | Último error | ¿Dominado? |
 |---|---|---|---|
 | Simulacro S1 (16 dic) | 22/30 (73 %), ~18/30 sin suerte | Precedencia AND/OR y lógica con NULL | No |
 | Refuerzo S1 + funciones (16 dic) | 14/14 (100 %), con el método fila por fila | Precedencia y NULL corregidos | En progreso |
 | Simulacro S1-B (17 dic) | 20/30 (67 %) | NULL (4), repetidos (3), lectura (2), trampa inexistente (1) | No |
+| Espiral 1 (18 dic) | 22/30 (73 %) | A: 3, B: 3, C: 2. Hecho de noche | No |
+| Quiz conversión (18 dic) | 9/14 (64 %) | Fallé lo mismo que había ejecutado en K05, K14 y K18 | No |
