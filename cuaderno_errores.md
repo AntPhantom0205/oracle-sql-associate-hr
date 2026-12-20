@@ -70,11 +70,23 @@ Actualizar cada sábado después del simulacro.
 | 2026-12-18 | Quiz conversión v4 | S2 · TO_CHAR número | ### | ' $1,234.50' | Concepto: # solo si sobran dígitos enteros; 1234 cabe en 9,999 |
 | 2026-12-18 | Quiz conversión v6 | S2 · PR / MI | 25- | <25> | Memoria: PR = < >; MI = menos a la derecha |
 | 2026-12-18 | Quiz conversión v7 | S2 · TO_NUMBER | 1234 | Falla | Repetido de K14: con coma hace falta el formato |
-| 2026-12-18 | Quiz conversión v14 | S2 · fx | Funciona | Falla | Repetido de K18: fx = coincidencia exacta |
+| 2026-12-18 | Quiz conversión v14 | S2 · fx | Funciona | Falla | Repetido de K18: fx = coincidencia exacta || 2026-12-19 | Espiral 2 h3 | S2 · TO_CHAR número | 0.75 | .75 | Concepto: 9 no muestra ceros; 0 sí |
+| 2026-12-19 | Espiral 2 h6 | S2 · TO_NUMBER | $1500 | 1500 | Concepto: TO_NUMBER devuelve un NUMBER, sin símbolos |
+| 2026-12-19 | Espiral 2 h7 | S2 · RR | 1949 | 2049 | Memoria: 00–49 → 20xx; 50–99 → 19xx |
+| 2026-12-19 | Espiral 2 h11 | S2 · TO_CHAR Day | Los del lunes | 0 filas | Concepto: Day tiene relleno igual que Month; usar fmDay |
+| 2026-12-19 | Espiral 2 h12 | S2 · AM/PM | 02:05 AM | 02:05 PM | Concepto: AM en el formato se ajusta a la hora real |
+| 2026-12-19 | Espiral 2 g1, g2 | S1 · NULL en la fila | Conté a Emma | Emma no sale | Lectura: no marqué el NULL del Exhibit (paso 0) |
+| 2026-12-19 | Espiral 2 g8 | S1 · Precedencia | 0 | 2 | Concepto: SciFi OR (Kids AND …); Dune y Ubik salen por SciFi |
+| 2026-12-19 | Espiral 2 g12 | S1 · IS NULL | 0 filas | Emma | Lectura: no vi el price NULL de Emma (paso 0) |
+| 2026-12-19 | Espiral 2 y1 | S1 · DISTINCT NULL | 3 | 4 | Repetido (3.ª vez): el NULL es una fila |
+| 2026-12-19 | Espiral 2 y6 | S2 · TO_CHAR ### | ### es error | No es error | Concepto: un número que no cabe muestra #, no falla |
+| 2026-12-19 | Quiz generales n5 | S2 · NULLIF | Devuelve NULL | Falla | Memoria: el 1.er argumento de NULLIF no puede ser el literal NULL |
+| 2026-12-19 | Ejercicio G02 | S2 · Aritmética | * en vez de + | salary*12 + … | Lectura: revisar operadores antes de ejecutar |
 | Tema | Errores | Último error | ¿Dominado? |
 |---|---|---|---|
 | Simulacro S1 (16 dic) | 22/30 (73 %), ~18/30 sin suerte | Precedencia AND/OR y lógica con NULL | No |
 | Refuerzo S1 + funciones (16 dic) | 14/14 (100 %), con el método fila por fila | Precedencia y NULL corregidos | En progreso |
 | Simulacro S1-B (17 dic) | 20/30 (67 %) | NULL (4), repetidos (3), lectura (2), trampa inexistente (1) | No |
 | Espiral 1 (18 dic) | 22/30 (73 %) | A: 3, B: 3, C: 2. Hecho de noche | No |
-| Quiz conversión (18 dic) | 9/14 (64 %) | Fallé lo mismo que había ejecutado en K05, K14 y K18 | No |
+| Quiz conversión (18 dic) | 9/14 (64 %) | Fallé lo mismo que había ejecutado en K05, K14 y K18 | No || Espiral 2 (20 dic, 00:00) | 19/30 (63 %) | A: 5, B: 4, C: 2. 4 errores por NULL en la fila. Hecho de madrugada | No |
+| Quiz funciones generales (19 dic) | 13/14 (93 %) | NULLIF con literal NULL | Sí |
