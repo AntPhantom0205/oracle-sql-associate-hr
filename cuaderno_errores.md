@@ -99,6 +99,12 @@ En la semana 8 el repaso se hace solo con este archivo.
 | 2026-12-20 | Ejercicio R18 | S2 · TO_DATE | TO_CHAR('01-FEB-49', …) | TO_DATE('01-FEB-49', …) | Concepto: texto → fecha es TO_DATE; fecha → texto es TO_CHAR |
 | 2026-12-20 | Ejercicio R20 | S2 · LTRIM | trim('KiKim', 'Ki') | ltrim('KiKim', 'Ki') | Concepto: TRIM no acepta coma con un conjunto; eso es LTRIM/RTRIM |
 | 2026-12-20 | Ejercicio R19 | Sintaxis | selectto_char | select to_char | Lectura: falta el espacio; probar con F5 |
+| 2026-12-21 | Espiral 3 q3 | S2 · INSTR | 6 | 4 | Concepto: el 3.er argumento es desde dónde busca; el 4.º es la ocurrencia |
+| 2026-12-21 | Espiral 3 q6 | S2 · RPAD | def | abc | Concepto: LPAD y RPAD recortan conservando el inicio |
+| 2026-12-21 | Espiral 3 c4 | S1 · NOT con NULL | 3 | 1 | Repetido (3.ª vez): NOT U = U; las filas con NULL no salen |
+| 2026-12-21 | Espiral 3 c5 | S1 · AND con NULL | 0 | 1 | Lectura: 0 >= 0 es TRUE; Eva cumple las dos |
+| 2026-12-21 | Quiz grupos k8 | S3 · HAVING | 2 | 1 | Concepto: SUM ignora el NULL dentro del grupo; N suma 100, no más |
+| 2026-12-21 | Ejercicio A11 | Sintaxis | Faltó ; | Con ; | Lectura: F5 antes del commit |
 
 ## Resumen por tema
 
@@ -119,6 +125,8 @@ Actualizar cada sábado después del simulacro.
 | Tarjetas 2 (20 dic) | 10/11 (91 %) | <> con NULL | En progreso |
 | Quiz errores habituales (20 dic) | 12/14 (86 %) | Month con relleno, DEFINE OFF | En progreso |
 | Simulacro de errores (20 dic) | 24/30 (80 %) | NULL con AND/NOT/IN, bisiesto | En progreso |
+| Espiral 3 (21 dic) | 26/30 (87 %) | INSTR, RPAD, NOT y AND con NULL | En progreso |
+| Quiz funciones de grupo (21 dic) | 13/14 (93 %) | HAVING con NULL en el grupo | Sí |
 
 ## Errores que se repiten (bloque C)
 
@@ -135,3 +143,16 @@ Salen de esta lista cuando los acierto 2 veces seguidas.
 | Bisiesto (múltiplo de 4) | 2 | Sigue |
 | <> con una fila NULL: no sale | 2 | Acertado el 20 dic: falta 1 |
 | ROWNUM antes de ORDER BY | 2 | Acertado 2 seguidas: sale |
+| Error | Veces | Estado |
+|---|---|---|
+| = NULL es válido (0 filas, no error) | 4 | Sale (acertado 19 y 20 dic) |
+| Alias en WHERE falla | 4 | Sale (acertado 19 y 20 dic) |
+| ROWNUM antes de ORDER BY | 2 | Sale |
+| DISTINCT deja el NULL como una fila | 3 | Acertado 20 dic: falta 1 |
+| <> con una fila NULL: no sale | 2 | Acertado 20 dic: falta 1 |
+| DEFINE OFF apaga el & | 3 | Acertado 21 dic: falta 1 |
+| Month y Day sin fm tienen espacios | 3 | Acertado 21 dic: falta 1 |
+| IN con NULL funciona como OR | 2 | Acertado 21 dic: falta 1 |
+| Bisiesto (múltiplo de 4) | 2 | Acertado 21 dic: falta 1 |
+| NOT con NULL: la fila no sale | 3 | Sigue |
+| AND con NULL: necesita dos T | 2 | Sigue |
