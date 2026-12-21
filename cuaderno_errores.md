@@ -4,13 +4,15 @@ Cada pregunta o ejercicio que falle, con su tema y la razón.
 En la semana 8 el repaso se hace solo con este archivo.
 
 ## Cómo llenarlo
-- **Fuente:** ejercicios del día, mini simulacro, simulacro 1–6.
+- **Fuente:** ejercicios del día, quiz, espiral, simulacro.
 - **Tema:** usar el nombre de la semana (ej. `S1 · DISTINCT`, `S3 · OUTER JOIN`).
 - **Por qué fallé:** una de estas causas, más una nota corta:
   - `Concepto`: no sabía o entendí mal la regla.
   - `Lectura`: leí mal la pregunta o una opción.
   - `Trampa`: caí en una trampa típica (NULL, precedencia, sintaxis 23ai…).
   - `Memoria`: sabía el tema pero no recordaba el detalle.
+  - `Suerte`: la acerté sin saber por qué (cuenta como error).
+- Cada fila nueva va en su propia línea y termina en `|`.
 
 ## Registro
 
@@ -43,7 +45,6 @@ En la semana 8 el repaso se hace solo con este archivo.
 | 2026-12-16 | Quiz funciones c8 | S2 · TRIM | C | ORA-30001 | Concepto: TRIM acepta un solo carácter; LTRIM/RTRIM aceptan un conjunto |
 | 2026-12-16 | Quiz funciones c10 | S2 · REPLACE | BANANA | BXXA | Concepto: REPLACE cambia todas las apariciones |
 | 2026-12-16 | Quiz funciones c14 | S2 · UPPER + = | 4 | 3 | Lectura: = compara el texto completo; Anabel no es Ana |
-Actualizar cada sábado después del simulacro.
 | 2026-12-16 | Ejercicio C17 | S2 · REPLACE | replace(phone, '-', '.') | replace(phone, '.', '-') | Lectura: REPLACE(texto, busco, pongo); invertí los argumentos |
 | 2026-12-16 | Ejercicio C12 | S2 · INSTR | Sin LOWER | instr(lower(last_name), 'ss') | Lectura: "sin importar mayúsculas" = función sobre la columna |
 | 2026-12-16 | Ejercicio C08 | Sintaxis | Faltó ; | Terminar cada consulta con ; | Lectura (3.ª vez: W12, F07, C08): probar el archivo con F5 antes del commit |
@@ -52,13 +53,16 @@ Actualizar cada sábado después del simulacro.
 | 2026-12-17 | Simulacro S1-B b13 | S1 · ORDER BY NULL | Lee o Bob | Max | Concepto: ASC pone los NULL al final |
 | 2026-12-17 | Simulacro S1-B b16 | S1 · Alias en ORDER BY | Error | 2 filas | Trampa al revés: el alias sí sirve en ORDER BY; vi una trampa que no existía |
 | 2026-12-17 | Simulacro S1-B b21 | S2 · TRIM | Kim | im | Concepto: TRIM quita todas las repeticiones del extremo |
-| 2026-12-17 | Simulacro S1-B b24 | S2 · CONCAT con NULL | NULL | Kim | Concepto: CONCAT igual que ||, ignora NULL |
+| 2026-12-17 | Simulacro S1-B b24 | S2 · CONCAT con NULL | NULL | Kim | Concepto: CONCAT igual que \|\|, ignora NULL |
 | 2026-12-17 | Simulacro S1-B b27 | S1 · = NULL | DISTINCT fuera de lugar | = NULL es válido | Repetido (2.ª vez): = NULL no es error de sintaxis |
 | 2026-12-17 | Simulacro S1-B b28 | S1 · Variables | Pide el valor | No pide; error en el servidor | Repetido (2.ª vez): DEFINE OFF apaga la sustitución |
 | 2026-12-17 | Simulacro S1-B b29 | S1 · ROWNUM | Siempre el top 2 | 2 cualesquiera | Repetido (2.ª vez): ROWNUM se asigna antes de ORDER BY |
 | 2026-12-17 | Simulacro S1-B b30 | S1 · NULL con AND | 3 | 2 | Concepto: Max dept NULL, U AND T = U |
 | 2026-12-17 | Ejercicio N07 | S2 · ROUND | trunc(salary,-2)*12 | round(salary*12,-3) | Concepto: función, nivel y orden equivocados |
 | 2026-12-17 | Ejercicios N03, N04, D09 | Sintaxis | Faltó ; / coma sobrante | Probar con F5 | Lectura (6.ª vez): F5 obligatorio antes del commit |
+| 2026-12-17 | Taller NULL z11 | S1 · DISTINCT con NULL | 2 | 3 | Concepto: DISTINCT deja el NULL como una fila |
+| 2026-12-17 | Taller NULL z13 | S1 · = NULL | Error de sintaxis | Se ejecuta, 0 filas | Repetido (3.ª vez): = NULL es válido; lo ejecuté para verlo |
+| 2026-12-17 | Quiz número/fecha n14 | S2 · LAST_DAY | 2024-02-28 | 2024-02-29 | Memoria: año múltiplo de 4 = bisiesto (2024, 2028) |
 | 2026-12-18 | Espiral 1 e3, e5 | S2 · FLOOR/CEIL | 0 y 4 | -1 y 5 | Concepto: FLOOR baja y CEIL sube en la recta; cualquier decimal cuenta |
 | 2026-12-18 | Espiral 1 e11 | S2 · TRUNC fecha | 2026-09-01 | 2026-01-01 | Lectura: YEAR = 1 de enero; MONTH = día 1 del mes |
 | 2026-12-18 | Espiral 1 f5 | S1 · Literales | Part:Gear… | Part: Gear… | Lectura: el espacio estaba dentro de 'Part: ' |
@@ -70,7 +74,8 @@ Actualizar cada sábado después del simulacro.
 | 2026-12-18 | Quiz conversión v4 | S2 · TO_CHAR número | ### | ' $1,234.50' | Concepto: # solo si sobran dígitos enteros; 1234 cabe en 9,999 |
 | 2026-12-18 | Quiz conversión v6 | S2 · PR / MI | 25- | <25> | Memoria: PR = < >; MI = menos a la derecha |
 | 2026-12-18 | Quiz conversión v7 | S2 · TO_NUMBER | 1234 | Falla | Repetido de K14: con coma hace falta el formato |
-| 2026-12-18 | Quiz conversión v14 | S2 · fx | Funciona | Falla | Repetido de K18: fx = coincidencia exacta || 2026-12-19 | Espiral 2 h3 | S2 · TO_CHAR número | 0.75 | .75 | Concepto: 9 no muestra ceros; 0 sí |
+| 2026-12-18 | Quiz conversión v14 | S2 · fx | Funciona | Falla | Repetido de K18: fx = coincidencia exacta |
+| 2026-12-19 | Espiral 2 h3 | S2 · TO_CHAR número | 0.75 | .75 | Concepto: 9 no muestra ceros; 0 sí |
 | 2026-12-19 | Espiral 2 h6 | S2 · TO_NUMBER | $1500 | 1500 | Concepto: TO_NUMBER devuelve un NUMBER, sin símbolos |
 | 2026-12-19 | Espiral 2 h7 | S2 · RR | 1949 | 2049 | Memoria: 00–49 → 20xx; 50–99 → 19xx |
 | 2026-12-19 | Espiral 2 h11 | S2 · TO_CHAR Day | Los del lunes | 0 filas | Concepto: Day tiene relleno igual que Month; usar fmDay |
@@ -82,11 +87,51 @@ Actualizar cada sábado después del simulacro.
 | 2026-12-19 | Espiral 2 y6 | S2 · TO_CHAR ### | ### es error | No es error | Concepto: un número que no cabe muestra #, no falla |
 | 2026-12-19 | Quiz generales n5 | S2 · NULLIF | Devuelve NULL | Falla | Memoria: el 1.er argumento de NULLIF no puede ser el literal NULL |
 | 2026-12-19 | Ejercicio G02 | S2 · Aritmética | * en vez de + | salary*12 + … | Lectura: revisar operadores antes de ejecutar |
+| 2026-12-20 | Tarjetas u1 | S1 · <> con NULL | Sí sale | No sale | Repetido: NULL no es distinto de nada; paso 0 |
+| 2026-12-20 | Quiz errores habituales a7 | S2 · TO_CHAR Month | OK | 0 filas | Repetido (3.ª vez: v2, h11, a7): sin fm, Month y Day tienen espacios al final |
+| 2026-12-20 | Quiz errores habituales a10 | S1 · Variables | Pide x | No pide; error en el servidor | Repetido (3.ª vez): DEFINE OFF apaga el &. VERIFY = ver; DEFINE = funcionar |
+| 2026-12-20 | Simulacro errores b5 | S1 · NULL con AND | 1 | 2 | Concepto: con AND hacen falta las dos T; Lamp y Rug cumplen las dos |
+| 2026-12-20 | Simulacro errores b6 | S1 · NOT con NULL | 4 | 3 | Concepto: NOT U = U; Desk (stock NULL) no sale |
+| 2026-12-20 | Simulacro errores b7 | S1 · IN con NULL | 0 | 2 | Repetido (2.ª vez, q13): IN = OR y funciona normal; el de 0 filas es NOT IN |
+| 2026-12-20 | Simulacro errores b9, b10 | S1 · FETCH con NULL | Lamp y Rug / Desk y Lamp | Mug / Pen y Desk | Lectura: el Exhibit solo traía precios; buscar los nombres en la tabla completa. En ASC el NULL va al final; en DESC, primero |
+| 2026-12-20 | Simulacro errores b17 | S2 · Bisiesto | 28 | 29 | Repetido (2.ª vez, n14): 2028 es múltiplo de 4 |
+| 2026-12-20 | Ejercicio R12 | Sintaxis | Coma después de 'SA_REP' | Sin coma entre condiciones | Lectura: las condiciones se unen con AND/OR, no con comas |
+| 2026-12-20 | Ejercicio R18 | S2 · TO_DATE | TO_CHAR('01-FEB-49', …) | TO_DATE('01-FEB-49', …) | Concepto: texto → fecha es TO_DATE; fecha → texto es TO_CHAR |
+| 2026-12-20 | Ejercicio R20 | S2 · LTRIM | trim('KiKim', 'Ki') | ltrim('KiKim', 'Ki') | Concepto: TRIM no acepta coma con un conjunto; eso es LTRIM/RTRIM |
+| 2026-12-20 | Ejercicio R19 | Sintaxis | selectto_char | select to_char | Lectura: falta el espacio; probar con F5 |
+
+## Resumen por tema
+
+Actualizar cada sábado después del simulacro.
+
 | Tema | Errores | Último error | ¿Dominado? |
 |---|---|---|---|
 | Simulacro S1 (16 dic) | 22/30 (73 %), ~18/30 sin suerte | Precedencia AND/OR y lógica con NULL | No |
 | Refuerzo S1 + funciones (16 dic) | 14/14 (100 %), con el método fila por fila | Precedencia y NULL corregidos | En progreso |
 | Simulacro S1-B (17 dic) | 20/30 (67 %) | NULL (4), repetidos (3), lectura (2), trampa inexistente (1) | No |
+| Taller de NULL (17 dic) | 12/14 (86 %) | DISTINCT con NULL, = NULL | En progreso |
+| Quiz número y fecha (17 dic) | 13/14 (93 %) | Bisiesto | Sí |
 | Espiral 1 (18 dic) | 22/30 (73 %) | A: 3, B: 3, C: 2. Hecho de noche | No |
-| Quiz conversión (18 dic) | 9/14 (64 %) | Fallé lo mismo que había ejecutado en K05, K14 y K18 | No || Espiral 2 (20 dic, 00:00) | 19/30 (63 %) | A: 5, B: 4, C: 2. 4 errores por NULL en la fila. Hecho de madrugada | No |
+| Quiz conversión (18 dic) | 9/14 (64 %) | Fallé lo mismo que había ejecutado en K05, K14 y K18 | No |
+| Tarjetas 1 (18 dic) | 16/16 (100 %) | — | Sí |
+| Espiral 2 (20 dic, 00:00) | 19/30 (63 %) | A: 5, B: 4, C: 2. 4 errores por NULL en la fila. Hecho de madrugada | No |
 | Quiz funciones generales (19 dic) | 13/14 (93 %) | NULLIF con literal NULL | Sí |
+| Tarjetas 2 (20 dic) | 10/11 (91 %) | <> con NULL | En progreso |
+| Quiz errores habituales (20 dic) | 12/14 (86 %) | Month con relleno, DEFINE OFF | En progreso |
+| Simulacro de errores (20 dic) | 24/30 (80 %) | NULL con AND/NOT/IN, bisiesto | En progreso |
+
+## Errores que se repiten (bloque C)
+
+Salen de esta lista cuando los acierto 2 veces seguidas.
+
+| Error | Veces | Estado |
+|---|---|---|
+| = NULL es válido (0 filas, no error) | 4 | Acertado 2 seguidas (19 y 20 dic): sale |
+| Alias en WHERE falla | 4 | Acertado 2 seguidas (19 y 20 dic): sale |
+| DISTINCT deja el NULL como una fila | 3 | Acertado el 20 dic: falta 1 |
+| DEFINE OFF apaga el & | 3 | Sigue |
+| Month y Day sin fm tienen espacios | 3 | Sigue |
+| IN con NULL funciona como OR | 2 | Sigue |
+| Bisiesto (múltiplo de 4) | 2 | Sigue |
+| <> con una fila NULL: no sale | 2 | Acertado el 20 dic: falta 1 |
+| ROWNUM antes de ORDER BY | 2 | Acertado 2 seguidas: sale |
