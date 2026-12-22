@@ -48,14 +48,14 @@ Además: 0 restricciones deshabilitadas, 0 objetos inválidos,
 ## Contenido
 | Semana | Fechas | Tema | Archivo | Estado |
 |---|---|---|---|---|
-| 1 | 7–13 dic | SELECT, alias, DISTINCT, concatenación, WHERE, ORDER BY, FETCH/OFFSET, variables de sustitución | 01_select.sql | 🟡 En curso |
-| 2 | 14–20 dic | Funciones de carácter, número y fecha; TO_CHAR/TO_DATE/TO_NUMBER; NVL, NVL2, NULLIF, COALESCE, CASE, DECODE | 02_funciones.sql | ⚪ Pendiente |
-| 3 | 21–27 dic | Funciones de grupo, GROUP BY, HAVING, joins | 03_grupos_joins.sql | ⚪ Pendiente |
-| 4 | 28 dic–3 ene | Subconsultas, EXISTS, WITH; UNION, INTERSECT, MINUS | 04_subconsultas_conjuntos.sql | ⚪ Pendiente |
-| 5 | 4–10 ene | DML, MERGE, INSERT ALL/FIRST, transacciones | 05_dml_transacciones.sql | ⚪ Pendiente |
-| 6 | 11–17 ene | DDL, restricciones, vistas, secuencias, sinónimos, índices, FLASHBACK | 06_ddl_objetos.sql | ⚪ Pendiente |
-| 7 | 18–24 ene | Diccionario de datos, GRANT/REVOKE/roles, TIMESTAMP WITH TIME ZONE, INTERVAL | 07_diccionario_seguridad_tiempo.sql | ⚪ Pendiente |
-| 8 | 25–30 ene | Repaso final con el cuaderno de errores | [cuaderno_errores.md](cuaderno_errores.md) | ⚪ Pendiente |
+| 1 | 7–13 dic | SELECT, alias, DISTINCT, concatenación, WHERE, ORDER BY, FETCH/OFFSET, variables de sustitución | 01_select.sql | En curso |
+| 2 | 14–20 dic | Funciones de carácter, número y fecha; TO_CHAR/TO_DATE/TO_NUMBER; NVL, NVL2, NULLIF, COALESCE, CASE, DECODE | 02_funciones.sql | Pendiente |
+| 3 | 21–27 dic | Funciones de grupo, GROUP BY, HAVING, joins | 03_grupos_joins.sql | Pendiente |
+| 4 | 28 dic–3 ene | Subconsultas, EXISTS, WITH; UNION, INTERSECT, MINUS | 04_subconsultas_conjuntos.sql | Pendiente |
+| 5 | 4–10 ene | DML, MERGE, INSERT ALL/FIRST, transacciones | 05_dml_transacciones.sql | Pendiente |
+| 6 | 11–17 ene | DDL, restricciones, vistas, secuencias, sinónimos, índices, FLASHBACK | 06_ddl_objetos.sql | Pendiente |
+| 7 | 18–24 ene | Diccionario de datos, GRANT/REVOKE/roles, TIMESTAMP WITH TIME ZONE, INTERVAL | 07_diccionario_seguridad_tiempo.sql | Pendiente |
+| 8 | 25–30 ene | Repaso final con el cuaderno de errores | [cuaderno_errores.md](cuaderno_errores.md) | Pendiente |
 
 ## Convenciones
 - Cada ejercicio indica el resultado esperado (cantidad de filas o valores clave).
