@@ -105,7 +105,14 @@ En la semana 8 el repaso se hace solo con este archivo.
 | 2026-12-21 | Espiral 3 c5 | S1 · AND con NULL | 0 | 1 | Lectura: 0 >= 0 es TRUE; Eva cumple las dos |
 | 2026-12-21 | Quiz grupos k8 | S3 · HAVING | 2 | 1 | Concepto: SUM ignora el NULL dentro del grupo; N suma 100, no más |
 | 2026-12-21 | Ejercicio A11 | Sintaxis | Faltó ; | Con ; | Lectura: F5 antes del commit |
-
+| 2026-12-22 | Espiral 4 s7 | S2 · MONTHS_BETWEEN | -3 | 3 | Concepto: primera menos segunda; si la primera es mayor, da positivo |
+| 2026-12-22 | Espiral 4 s10 | S2 · ROUND YEAR | 2026-01-01 | 2027-01-01 | Concepto: el 1 de julio ya sube al año siguiente |
+| 2026-12-22 | Espiral 4 x1 | S1 · NOT con NULL | 3 | 2 | Repetido (4.ª vez): quitar el NOT y voltear la condición antes de evaluar |
+| 2026-12-22 | Espiral 4 x6 | S1 · IN con NULL | 0 filas | La orden 1 | Confusión: lo tomé como NOT IN; IN = OR, NOT IN = AND |
+| 2026-12-22 | Quiz joins j5 | S3 · Alias de tabla | Funciona | Falla | Concepto: con alias, el nombre de la tabla ya no sirve |
+| 2026-12-22 | Quiz joins j11 | S3 · USING | Falla | Eva | Concepto: solo la columna del USING va sin prefijo |
+| 2026-12-22 | Quiz joins j12 | S3 · JOIN y GROUP BY | Con HR 0 | Sin HR | Concepto: el INNER JOIN quita filas antes de agrupar |
+| 2026-12-22 | Ejercicio J15 | Sintaxis | mon | m on | Lectura: F5 antes del commit |
 ## Resumen por tema
 
 Actualizar cada sábado después del simulacro.
@@ -127,7 +134,8 @@ Actualizar cada sábado después del simulacro.
 | Simulacro de errores (20 dic) | 24/30 (80 %) | NULL con AND/NOT/IN, bisiesto | En progreso |
 | Espiral 3 (21 dic) | 26/30 (87 %) | INSTR, RPAD, NOT y AND con NULL | En progreso |
 | Quiz funciones de grupo (21 dic) | 13/14 (93 %) | HAVING con NULL en el grupo | Sí |
-
+| Espiral 4 (22 dic) | 26/30 (87 %) | MONTHS_BETWEEN, ROUND YEAR, NOT e IN con NULL | En progreso |
+| Quiz joins 1 (22 dic) | 11/14 (79 %) | Alias con USING, alias de tabla, JOIN con GROUP BY | No |
 ## Errores que se repiten (bloque C)
 
 Salen de esta lista cuando los acierto 2 veces seguidas.
@@ -156,3 +164,17 @@ Salen de esta lista cuando los acierto 2 veces seguidas.
 | Bisiesto (múltiplo de 4) | 2 | Acertado 21 dic: falta 1 |
 | NOT con NULL: la fila no sale | 3 | Sigue |
 | AND con NULL: necesita dos T | 2 | Sigue |
+| Error | Veces | Estado |
+|---|---|---|
+| = NULL es válido (0 filas, no error) | 4 | Sale |
+| Alias en WHERE falla | 4 | Sale |
+| ROWNUM antes de ORDER BY | 2 | Sale |
+| DISTINCT deja el NULL como una fila | 3 | Sale (acertado 20 y 22 dic) |
+| <> con una fila NULL: no sale | 2 | Sale (acertado 20 y 22 dic) |
+| Month y Day sin fm tienen espacios | 3 | Sale (acertado 21 y 22 dic) |
+| DEFINE OFF apaga el & | 3 | Acertado 21 dic: falta 1 |
+| Bisiesto (múltiplo de 4) | 2 | Acertado 21 dic: falta 1 |
+| AND con NULL: necesita dos T | 2 | Acertado 22 dic: falta 1 |
+| NOT con NULL: la fila no sale | 4 | Sigue (truco: quitar el NOT) |
+| IN con NULL funciona como OR | 3 | Sigue (lo confundo con NOT IN) |
+| Alias de tabla y USING | 2 | Nuevo |
