@@ -113,6 +113,20 @@ En la semana 8 el repaso se hace solo con este archivo.
 | 2026-12-22 | Quiz joins j11 | S3 · USING | Falla | Eva | Concepto: solo la columna del USING va sin prefijo |
 | 2026-12-22 | Quiz joins j12 | S3 · JOIN y GROUP BY | Con HR 0 | Sin HR | Concepto: el INNER JOIN quita filas antes de agrupar |
 | 2026-12-22 | Ejercicio J15 | Sintaxis | mon | m on | Lectura: F5 antes del commit |
+| 2026-12-23 | Espiral 5 a2 | S3 · NATURAL JOIN | 1 | 0 | Concepto: NULL contra un valor no es pareja (U) |
+| 2026-12-23 | Espiral 5 a7 | S3 · USING | 7 columnas | 6 | Concepto: con USING la columna común sale una vez |
+| 2026-12-23 | Espiral 5 a10 | S3 · NATURAL JOIN | Falla | 6 filas | Concepto: sin columnas comunes es producto cartesiano |
+| 2026-12-23 | Espiral 5 a12 | S3 · NATURAL JOIN | C y D | A y C | Concepto: NATURAL JOIN no acepta USING ni ON |
+| 2026-12-23 | Espiral 5 b5 | S2 · TO_NUMBER | 1000 | Falla | Concepto: con $ o comas necesita formato |
+| 2026-12-23 | Espiral 5 b6 | S2 · TO_DATE | 28 feb | Falla | Concepto: Oracle no corrige fechas imposibles |
+| 2026-12-23 | Espiral 5 b11 | S2 · TO_CHAR SPTH | TWENTY-THIRD | Twenty-Third | Concepto: Dd da mayúscula inicial; DD todo en mayúscula |
+| 2026-12-23 | Espiral 5 c2 | S1 · IN con NULL | Filas 2 y 4 | Fila 4 | Repetido (4.ª vez): NULL = NULL es U |
+| 2026-12-23 | Espiral 5 c3 | S1 · NOT IN con NULL | Filas 1 y 3 | 0 filas | Repetido: NULL en la lista de NOT IN = 0 filas |
+| 2026-12-23 | Quiz outer o5 | S3 · OUTER y COUNT | HR 0 | HR 1 | Concepto: COUNT(*) cuenta la fila rellenada |
+| 2026-12-23 | Quiz outer o7 | S3 · ON en OUTER | 1 | 3 | Concepto: con la condición en el ON, la jefa sale entera |
+| 2026-12-23 | Quiz outer o8 | S3 · WHERE en OUTER | 3 | 1 | Concepto: el WHERE filtra después y quita los NULL |
+| 2026-12-23 | Quiz outer o13 | S3 · RIGHT JOIN | Tom | HR | Concepto: no sabía qué tabla queda NULL; la opcional sin pareja desaparece |
+| 2026-12-23 | Ejercicio J36 | S3 · (+) | INNER | LEFT | Concepto: el (+) marca la tabla que se rellena |
 ## Resumen por tema
 
 Actualizar cada sábado después del simulacro.
@@ -136,6 +150,8 @@ Actualizar cada sábado después del simulacro.
 | Quiz funciones de grupo (21 dic) | 13/14 (93 %) | HAVING con NULL en el grupo | Sí |
 | Espiral 4 (22 dic) | 26/30 (87 %) | MONTHS_BETWEEN, ROUND YEAR, NOT e IN con NULL | En progreso |
 | Quiz joins 1 (22 dic) | 11/14 (79 %) | Alias con USING, alias de tabla, JOIN con GROUP BY | No |
+| Espiral 5 (23 dic) | 21/30 (70 %) | NATURAL y USING, TO_NUMBER/TO_DATE, IN y NOT IN con NULL | No |
+| Quiz OUTER JOIN (23 dic) | 10/14 (71 %) | Qué tabla queda NULL, COUNT(*), ON vs WHERE | No |
 ## Errores que se repiten (bloque C)
 
 Salen de esta lista cuando los acierto 2 veces seguidas.
@@ -178,3 +194,11 @@ Salen de esta lista cuando los acierto 2 veces seguidas.
 | NOT con NULL: la fila no sale | 4 | Sigue (truco: quitar el NOT) |
 | IN con NULL funciona como OR | 3 | Sigue (lo confundo con NOT IN) |
 | Alias de tabla y USING | 2 | Nuevo |
+| DEFINE OFF apaga el & | 3 | Sale (acertado 21 y 23 dic) |
+| Bisiesto (múltiplo de 4) | 2 | Sale (acertado 21 y 23 dic) |
+| AND con NULL: necesita dos T | 2 | Sale (acertado 22 y 23 dic) |
+| NOT con NULL: la fila no sale | 4 | Acertado 23 dic con el truco: falta 1 |
+| IN con NULL funciona como OR | 4 | Sigue (NULL = NULL es U) |
+| NOT IN con NULL en la lista: 0 filas | 2 | Nuevo en bloque C |
+| Qué tabla queda NULL en OUTER JOIN | 1 | Nuevo (método de las 3 preguntas) |
+| ON vs WHERE en OUTER JOIN | 2 | Nuevo |

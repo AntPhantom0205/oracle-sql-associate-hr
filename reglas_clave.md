@@ -6,7 +6,7 @@ Resumen de las reglas que más me cuestan. Lo leo los martes y antes de cada sim
 
 1. Aritmética con NULL da NULL. 1000 + NULL = NULL. NULL * 0 = NULL.
 2. || y CONCAT ignoran el NULL. 'Kim' || NULL = 'Kim'. CONCAT('Kim', NULL) = 'Kim'.
-3. Cualquier comparación con NULL da UNKNOWN: =, <>, >, <, LIKE, BETWEEN, IN.
+3. Cualquier comparación con NULL da UNKNOWN: =, <>, >, <, LIKE, BETWEEN, IN. Incluso NULL = NULL es UNKNOWN (por eso un NULL tampoco es pareja en un join).
 4. WHERE solo deja pasar TRUE. UNKNOWN y FALSE no salen.
 5. Para buscar NULL: IS NULL o IS NOT NULL. Escribir = NULL no da error, pero devuelve 0 filas.
 6. AND: un FALSE gana a todo. T AND U = U. F AND U = F.
@@ -36,5 +36,22 @@ Resumen de las reglas que más me cuestan. Lo leo los martes y antes de cada sim
 - Leer bien > contra >=. 3000 > 3000 es FALSE.
 
 ## Antes de cada commit
+## OUTER JOIN
+
+### Qué tabla queda NULL (método de las 3 preguntas)
+1. ¿Cuál es la jefa? LEFT = la escrita antes; RIGHT = la escrita después. El ON no importa.
+2. Las filas de la jefa sin pareja salen, con NULL en las columnas de la opcional.
+3. Las filas de la opcional sin pareja desaparecen (salvo en FULL).
+- Con (+): el (+) marca directamente la tabla que se rellena con NULL.
+
+### Trampas
+- FULL = parejas + sobrantes de los dos lados (no es LEFT + RIGHT).
+- Sin pareja: LEFT JOIN + IS NULL sobre la llave primaria de la tabla opcional.
+- COUNT(*) y COUNT(col de la tabla jefa) dan 1 en un grupo vacío; COUNT(col de la opcional) da 0.
+- SUM y AVG de un grupo vacío dan NULL: usar NVL(SUM(...), 0).
+- Condición sobre la tabla opcional: en el ON la jefa sale entera; en el WHERE se rompe el LEFT (salvo IS NULL).
+- Condición sobre la tabla jefa en el ON no la filtra.
+- Un JOIN normal después de un LEFT vuelve a quitar filas.
+- (+) va en todas las condiciones de la tabla opcional; nunca en los dos lados, en OR o IN, ni mezclado con JOIN ... ON.
 
 - Ejecutar el archivo completo con F5. Solo pueden fallar los ejercicios PREDICE.
