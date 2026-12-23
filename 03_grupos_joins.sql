@@ -441,3 +441,193 @@ join departments d on e.department_id = d.department_id;
 select last_name, department_name
 from employees
 join departments using (department_id);
+
+-- =============================================================
+-- DÍA 3: OUTER JOIN (LEFT, RIGHT, FULL) y el (+) de Oracle
+-- Regla de hoy: llenar TODAS las predicciones antes de ejecutar.
+-- =============================================================
+
+-- ---------- I. LEFT, RIGHT y FULL ----------
+
+-- J21. last_name y department_name con employees LEFT JOIN departments.
+--      Mi predicción:
+--      Esperado: 107 filas; Grant con department_name NULL
+select last_name, department_name
+from employees e
+left join departments d on e.department_id = d.department_id;
+
+-- J22. Lo mismo con departments LEFT JOIN employees.
+--      Mi predicción:
+--      Esperado: 122 filas
+select last_name, department_name
+from departments d
+left join employees e on d.department_id = e.department_id;
+
+-- J23. El mismo resultado de J22, pero con employees RIGHT JOIN departments.
+--      Mi predicción:
+--      Esperado: 122 filas
+select last_name, department_name
+from employees e
+right join departments d on e.department_id = d.department_id;
+
+-- J24. employees FULL OUTER JOIN departments.
+--      Mi predicción:
+--      Esperado: 123 filas. Explica de dónde sale el 123.
+select last_name, department_name
+from employees e
+full join departments d on e.department_id = d.department_id;
+--R/ 106 parejas + Grant (empleado sin depto) + 16 departamentos sin 
+--empleados = 123.
+
+-- ---------- J. Sin pareja y COUNT ----------
+
+-- J25. Departamentos sin empleados (department_id y department_name).
+--      Mi predicción:
+--      Esperado: 16 filas
+select d.department_id, d.department_name
+from departments d
+left join employees e on d.department_id = e.department_id
+where employee_id is null;
+
+-- J26. Empleados sin departamento.
+--      Mi predicción:
+--      Esperado: 1 fila (Grant)
+select e.employee_id, e.last_name
+from employees e
+left join departments d on e.department_id = d.department_id
+where d.department_id is null;
+
+-- J27. department_name, COUNT(*) y COUNT(e.employee_id) con departments
+--      LEFT JOIN employees, agrupado por department_name.
+--      Mi predicción:
+--      Esperado: 27 filas; los 16 deptos vacíos con 1 y 0. Explica la diferencia.
+select department_name, count(*), count(e.employee_id) as total_empleados
+from departments d
+left join employees e on d.department_id = e.department_id
+group by department_name
+order by total_empleados desc;
+--R/ los departamentos vacios producen una fila artificial en el resultado de 
+--left join count(*) cuenta esa fila , Count(e.employee_id) ignora el null
+--es por eso que un departamento vacio tiene 1 fila, pero con 0 empleados.
+
+-- J28. Departamentos con menos de 2 empleados (incluyendo los vacíos).
+--      Usa COUNT(e.employee_id) en el HAVING.
+--      Mi predicción:
+--      Esperado: 19 filas (3 con 1 empleado + 16 vacíos)
+select department_name,count(e.employee_id) as cantidad
+from departments d
+left join employees e on d.department_id = e.department_id
+group by department_name
+having count(e.employee_id) < 2
+order by cantidad;
+-- ---------- K. ON vs WHERE ----------
+
+-- J29. departments LEFT JOIN employees con AND e.salary > 10000 en el ON.
+--      Muestra department_name y last_name.
+--      Mi predicción:
+--      Esperado: 36 filas
+select d.department_name, e.last_name
+from departments d
+left join employees e on d.department_id = e.department_id 
+and e.salary > 10000;
+
+-- J30. La misma consulta, pero con e.salary > 10000 en el WHERE.
+--      Mi predicción:
+--      Esperado: 15 filas. Explica por qué 36 y 15 son distintos.
+select d.department_name, e.last_name
+from departments d
+left join employees e on d.department_id = e.department_id 
+where e.salary > 10000;
+--R/ En el ON, la condición solo elige las parejas y DEPARTMENTS sale entera (36).
+--   En el WHERE se filtra después del join: los deptos sin pareja tienen salary
+--   NULL, NULL > 10000 es U y desaparecen (15). El LEFT se volvió INNER.
+
+-- ---------- L. Self join y varias tablas ----------
+
+-- J31. Cada empleado con su jefe, sin perder a nadie.
+--      Usa NVL(m.last_name, 'Sin jefe').
+--      Mi predicción:
+--      Esperado: 107 filas; King con 'Sin jefe'
+select e.last_name as empleado, nvl(m.last_name, 'Sin Jefe') as jefe
+from employees e 
+left join employees m on e.manager_id = m.employee_id;
+
+-- J32. city y department_name con locations LEFT JOIN departments.
+--      Mi predicción:
+--      Esperado: 43 filas
+select l.city, d.department_name
+from locations l
+left join departments d on l.location_id = d.location_id;
+
+-- J33. Países sin ninguna ubicación (country_name).
+--      Mi predicción:
+--      Esperado: 11 filas
+select c.country_name
+from countries c
+left join locations l on c.country_id = l.country_id
+where l.location_id is null;
+
+-- J34. last_name, department_name y city con LEFT JOIN en las dos uniones.
+--      Mi predicción:
+--      Esperado: 107 filas; Grant con depto y ciudad NULL
+select e.last_name, d.department_name, l.city
+from employees e
+left join departments d on e.department_id = d.department_id
+left join locations l on d.location_id = l.location_id;
+
+-- J35. La misma consulta de J34, pero la segunda unión (locations) con JOIN normal.
+--      Mi predicción:
+--      Esperado: 106 filas. Explica qué le pasó a Grant.
+select e.last_name, d.department_name, l.city
+from employees e
+left join departments d on e.department_id = d.department_id
+join locations l on d.location_id = l.location_id;
+--R/ El primer left join conserva a grant, pero el inner join necesita
+--encontrar una ubicacion que coincida, al no encontrar ninguna, 
+--Grant desaparece del resultado
+
+-- ---------- M. El (+) de Oracle ----------
+
+-- J36. J21 con la sintaxis antigua: FROM employees e, departments d y (+).
+--      Mi predicción:
+--      Esperado: 107 filas
+select e.last_name, d.department_name
+from employees e, departments d
+where e.department_id = d.department_id(+); --equivalente a un INNER JOIN
+
+-- J37. J22 con la sintaxis antigua.
+--      Mi predicción:
+--      Esperado: 122 filas
+select d.department_id,d.department_name,e.last_name
+from departments d, employees e
+where d.department_id = e.department_id(+); --Equivalente a un LEFT JOIN
+
+-- J38. PREDICE: el (+) en los dos lados del igual.
+--      Mi predicción:
+--      Esperado: falla (ORA-01468)
+select *
+from employees e, departments d
+where e.department_id(+) = d.department_id(+); -- falla: no se puede emular un 
+--FULL JOIN con (+)
+
+-- J39. PREDICE: WHERE e.department_id = d.department_id(+) OR e.employee_id = 100
+--      Mi predicción:
+--      Esperado: falla (ORA-01719)
+select *
+from employees e, departments d
+where e.department_id = d.department_id(+)
+or e.employee_id = 100;
+--R/ Falla porque se esta utilizando el operador (+) dentro de una condicion OR
+--La sintaxis antigua de oracle no permite utilizar el operador de OUTER JOIN 
+--como operando de OR o IN en este contexto.
+
+-- J40. PREDICE: employees e JOIN departments d ON ..., locations l
+--      WHERE d.location_id = l.location_id(+)
+--      Mi predicción:
+--      Esperado: falla (ORA-25156)
+select *
+from employees e
+join departments d on e.department_id = d.department_id, locations l
+where d.location_id = l.location_id(+);
+
+--R/ Falla porque se esta mezclando dos sintaxis el JOIN ON junto con el (+)
