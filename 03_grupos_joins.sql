@@ -631,3 +631,209 @@ join departments d on e.department_id = d.department_id, locations l
 where d.location_id = l.location_id(+);
 
 --R/ Falla porque se esta mezclando dos sintaxis el JOIN ON junto con el (+)
+
+-- =============================================================
+-- DÍA 4: CROSS JOIN, non-equijoin y práctica mixta
+-- Antes: ejecutar una vez setup/03_crear_job_grades.sql
+-- Regla: llenar TODAS las predicciones antes de ejecutar.
+-- =============================================================
+
+-- ---------- N. CROSS JOIN ----------
+
+-- J41. COUNT(*) de employees CROSS JOIN departments.
+--      Mi predicción:
+--      Esperado: 2889
+select count(*)
+from employees e
+cross join departments d;
+
+-- J42. Lo mismo con la sintaxis antigua (comas, sin WHERE).
+--      Mi predicción:
+--      Esperado: 2889
+select count(*)
+from employees e, departments d;
+
+-- J43. PREDICE: CROSS JOIN con ON e.department_id = d.department_id.
+--      Mi predicción:
+--      Esperado: falla
+select * 
+from employees e 
+cross join departments d
+on e.department_id = d.department_id;
+--Error porque Cross Jin no admite una condicion ON ni USING
+
+-- J44. CROSS JOIN con la igualdad en el WHERE: last_name y department_name.
+--      Mi predicción:
+--      Esperado: 106 filas
+select e.last_name, d.department_name 
+from employees e
+cross join departments d
+where e.department_id = d.department_id;
+
+-- J45. Todas las combinaciones de region_name y job_title.
+--      Mi predicción:
+--      Esperado: 76 filas
+select region_name, job_title
+from jobs j
+cross join regions r;
+
+-- ---------- O. Non-equijoin ----------
+
+-- J46. last_name, salary y grade_level con BETWEEN.
+--      Mi predicción:
+--      Esperado: 107 filas
+select e.last_name, e.salary, j.grade_level 
+from employees e
+join job_grades j on e.salary between j.lowest_sal and j.highest_sal;
+
+-- J47. Cantidad de empleados por grade_level, ordenado por grado.
+--      Mi predicción:
+--      Esperado: 5 filas: A 24, B 26, C 38, D 16, E 3. ¿Por qué no sale F?
+select j.grade_level, count(*) as cantidad
+from employees e
+join job_grades j on e.salary between j.lowest_sal and j.highest_sal
+group by j.grade_level
+order by j.grade_level;
+--R/ F no sale porque nadie gana 25000 o más, y el INNER JOIN no muestra grupos
+--sin pareja.
+
+-- J48. Todos los grados con su cantidad de empleados, incluido F.
+--      (job_grades LEFT JOIN employees, COUNT de una columna de employees)
+--      Mi predicción:
+--      Esperado: 6 filas; F con 0
+ select j.grade_level, count(e.employee_id) as cantidad
+ from job_grades j
+ left join employees e on e.salary between j.lowest_sal and j.highest_sal
+ group by j.grade_level
+ order by j.grade_level;
+
+-- J49. J46 con la sintaxis antigua.
+--      Mi predicción:
+--      Esperado: 107 filas
+select e.last_name,
+       e.salary,
+       j.grade_level
+from employees e, job_grades j
+where e.salary between j.lowest_sal and j.highest_sal;
+
+-- J50. COUNT(*) con > y < estrictos en lugar de BETWEEN.
+--      Mi predicción:
+--      Esperado: 99. Explica qué empleados se pierden.
+select count(*)
+from employees e
+join job_grades j on e.salary > j.lowest_sal
+ and e.salary < j.highest_sal;
+ --R/ Se pierden los 8 que ganan exactamente un límite inferior: 3000 (Cabrio,
+--Feeney),6000 (Ernst, Fay) y 10000 (Tucker, King, Bloom, Baer). > no incluye 
+--el extremo.
+
+-- J51. PREDICE: COUNT(*) con BETWEEN j.highest_sal AND j.lowest_sal.
+--      Mi predicción:
+--      Esperado: 0 (no falla)
+select count(*)
+from employees e 
+join job_grades j on e.salary between j.highest_sal and j.lowest_sal;
+--Es imposible que un usuario cumpla esa condicion.
+
+-- J52. Empleados que ganan más que su jefe: empleado, salario, jefe y salario del jefe.
+--      Mi predicción:
+--      Esperado: 2 filas (Ozer y Abel)
+select w.employee_id as empleado, w.salary as salario_empleado,
+m.last_name as jefe, m.salary as salario_jefe  
+from employees w
+join employees m 
+on w.manager_id = m.employee_id
+where w.salary > m.salary;
+
+-- ---------- P. Práctica mixta ----------
+
+-- J53. last_name, department_name y grade_level (equijoin + non-equijoin).
+--      Mi predicción:
+--      Esperado: 106 filas
+select e.last_name, d.department_name, j.grade_level 
+from employees e
+join departments d on e.department_id = d.department_id
+join job_grades j on e.salary between j.lowest_sal and j.highest_sal;
+
+-- J54. Empleados de Seattle con grado D o E: last_name, salary, grade_level.
+--      Mi predicción:
+--      Esperado: 6 filas
+select e.last_name, e.salary, j.grade_level
+from employees e
+join departments d on e.department_id = d.department_id
+join locations l   on d.location_id   = l.location_id
+join job_grades j  on e.salary between j.lowest_sal and j.highest_sal
+where l.city = 'Seattle'
+and   j.grade_level in ('D', 'E');
+
+-- J55. Cantidad de empleados por country_name (4 tablas).
+--      Mi predicción:
+--      Esperado: 4 filas; United States of America 68, United Kingdom 35,
+--                Canada 2, Germany 1
+select c.country_name, count(*) as cantidad
+from employees e 
+join departments d on e.department_id = d.department_id
+join locations l on d.location_id = l.location_id
+join countries c on l.country_id = c.country_id
+group by c.country_name
+order by cantidad desc;
+
+-- J56. Cantidad de empleados por region_name (5 tablas, 4 condiciones).
+--      Mi predicción:
+--      Esperado: 2 filas: Americas 70, Europe 36
+select r.region_name, count(e.employee_id) as cantidad
+from employees e
+join departments d on e.department_id = d.department_id
+join locations l on d.location_id = l.location_id
+join countries c on l.country_id = c.country_id
+join regions r on c.region_id = r.region_id
+group by r.region_name
+order by r.region_name;
+
+-- J57. Departamentos cuyo gerente gana más de 15000
+--      (une departments.manager_id con employees.employee_id).
+--      Mi predicción:
+--      Esperado: 1 fila: Executive | King | 24000
+select d.department_name, e.last_name,e.salary
+from departments d
+join employees e on d.manager_id = e.employee_id 
+where e.salary > 15000;
+
+--Tambien funciona con un and en el join
+select d.department_name, e.last_name,e.salary
+from departments d
+join employees e on d.manager_id = e.employee_id and e.salary >15000;
+-- J58. PREDICE: COUNT(*) de employees NATURAL JOIN job_grades.
+--      Mi predicción:
+--      Esperado: 642. Explica por qué.
+select count(*)
+from employees 
+natural join job_grades;
+--Como no tienen columnas con el mismo nombre. entonces se hace siguiente 
+--multiplicacion 107 x 6 = 642.
+--Natural Join no busca columnas parecidas ni intenta adividar relaciones
+--Busca nombres de columnas adenticos.
+
+-- J59. PREDICE: COUNT(*) de employees, departments y locations con una sola
+--      condición: e.department_id = d.department_id.
+--      Mi predicción:
+--      Esperado: 2438. Explica por qué.
+select count(*)
+from employees e, departments d, locations l
+where e.department_id = e.department_id;
+--R/ Son 3 tablas y solo hay 1 condición. LOCATIONS queda sin unir y multiplica:
+--   106 parejas × 23 ubicaciones = 2438.
+
+-- J60. Reporte final de los 107 empleados: last_name,
+--      NVL(department_name, 'Sin depto'), NVL(city, 'Sin ciudad') y grade_level,
+--      ordenado por grade_level y last_name.
+--      Mi predicción:
+--      Esperado: 107 filas; Grant con 'Sin depto', 'Sin ciudad' y grado C
+
+select e.last_name,NVL(d.department_name, 'Sin depto') as departamento, 
+NVL(l.city, 'Sin ciudad') as ciudad, j.grade_level
+from employees e
+left join departments d on e.department_id = d.department_id
+left join locations l on d.location_id = l.location_id
+left join job_grades j on e.salary between j.lowest_sal and j.highest_sal
+order by j.grade_level, e.last_name;

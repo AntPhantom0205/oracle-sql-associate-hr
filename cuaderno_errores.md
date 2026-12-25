@@ -127,6 +127,22 @@ En la semana 8 el repaso se hace solo con este archivo.
 | 2026-12-23 | Quiz outer o8 | S3 · WHERE en OUTER | 3 | 1 | Concepto: el WHERE filtra después y quita los NULL |
 | 2026-12-23 | Quiz outer o13 | S3 · RIGHT JOIN | Tom | HR | Concepto: no sabía qué tabla queda NULL; la opcional sin pareja desaparece |
 | 2026-12-23 | Ejercicio J36 | S3 · (+) | INNER | LEFT | Concepto: el (+) marca la tabla que se rellena |
+| 2026-12-24 | Quiz día 4 q10 | S3 · Non-equijoin | 3 | 4 | Concepto: rangos que se traslapan duplican filas |
+| 2026-12-24 | Espiral 6 d9 | S3 · (+) | IA | Caro | Concepto: el (+) "pone los NULL"; la otra tabla se conserva |
+| 2026-12-24 | Espiral 6 d11 | S3 · ON en OUTER | 3 | 4 | Concepto: condición sobre la jefa en el ON no la filtra |
+| 2026-12-24 | Espiral 6 e4 | S2 · NULLIF | 2000 | NULL | Concepto: iguales → NULL |
+| 2026-12-24 | Espiral 6 e7 | S2 · CASE con NULL | Medio | NULL | Concepto: NULL > x es U; sin ELSE da NULL |
+| 2026-12-24 | Espiral 6 e8 | S2 · DECODE | Con | Sin | Concepto: DECODE sí iguala NULL con NULL |
+| 2026-12-24 | Espiral 6 e9 | S2 · CASE simple | Sin | Con | Concepto: CASE simple usa =; nunca encuentra NULL |
+| 2026-12-24 | Espiral 6 e12 | S2 · NVL2 | A y B | B y D | Concepto: NVL2 no NULL → 2.º argumento |
+| 2026-12-24 | Espiral 6 x1 | S1 · IN con NULL | 0 filas | Fila 1 | Repetido (5.ª vez): buscar primero la palabra NOT |
+| 2026-12-24 | Espiral 6 x5 | S3 · NULL en joins | 0 | 1 | Concepto: 1 = 1 sí es pareja; solo los NULL no se unen |
+| 2026-12-24 | Refuerzo f4 | S3 · LEFT JOIN | Las dos | NULL / 13 | Concepto: la jefa es la que va antes del LEFT |
+| 2026-12-24 | Refuerzo f9 | S3 · OUTER y COUNT(*) | Sin Caro | Caro 1 | Repetido (2.ª vez): COUNT(*) cuenta la fila rellenada |
+| 2026-12-24 | Refuerzo f10 | S3 · ON en OUTER | 1 | 3 | Repetido: parejas con todo el ON y después la jefa sin pareja |
+| 2026-12-24 | Refuerzo f11 | S3 · WHERE en OUTER | 1 | 2 | Repetido: join primero y después tachar con el WHERE |
+| 2026-12-24 | Ejercicios J51, J54, J57 | Sintaxis | Faltó ; / vacío | Con ; | Lectura: F5 antes de mandar |
+| 2026-12-24 | Ejercicio J59 | S3 · Cartesiano | e = e | e = d | Concepto: una columna igual a sí misma no une nada |
 ## Resumen por tema
 
 Actualizar cada sábado después del simulacro.
@@ -152,6 +168,9 @@ Actualizar cada sábado después del simulacro.
 | Quiz joins 1 (22 dic) | 11/14 (79 %) | Alias con USING, alias de tabla, JOIN con GROUP BY | No |
 | Espiral 5 (23 dic) | 21/30 (70 %) | NATURAL y USING, TO_NUMBER/TO_DATE, IN y NOT IN con NULL | No |
 | Quiz OUTER JOIN (23 dic) | 10/14 (71 %) | Qué tabla queda NULL, COUNT(*), ON vs WHERE | No |
+| Quiz CROSS y non-equijoin (24 dic) | 13/14 (93 %) | Rangos traslapados | Sí |
+| Espiral 6 (24 dic) | 21/30 (70 %) | Funciones con NULL, ON vs WHERE, (+), IN con NULL | No |
+| Refuerzo qué tabla queda NULL (24 dic) | 8/12 (67 %) | ON vs WHERE, COUNT(*) | No |
 ## Errores que se repiten (bloque C)
 
 Salen de esta lista cuando los acierto 2 veces seguidas.
@@ -202,3 +221,12 @@ Salen de esta lista cuando los acierto 2 veces seguidas.
 | NOT IN con NULL en la lista: 0 filas | 2 | Nuevo en bloque C |
 | Qué tabla queda NULL en OUTER JOIN | 1 | Nuevo (método de las 3 preguntas) |
 | ON vs WHERE en OUTER JOIN | 2 | Nuevo |
+| NOT con NULL: la fila no sale | 4 | Sale (acertado 23 y 24 dic) |
+| NOT IN con NULL en la lista: 0 filas | 2 | Acertado 24 dic: falta 1 |
+| Prefijo en la columna del USING | 3 | Acertado 23 y 24 dic: sale |
+| IN con NULL funciona como OR | 5 | Sigue (buscar primero el NOT) |
+| ON vs WHERE en OUTER JOIN | 6 | Sigue (procedimiento en papel) |
+| COUNT(*) en OUTER JOIN cuenta la fila rellenada | 2 | Nuevo en bloque C |
+| Qué tabla queda NULL / lado del (+) | 3 | Sigue |
+| DECODE vs CASE simple con NULL | 2 | Nuevo en bloque C |
+| NULLIF iguales → NULL / NVL2 no NULL → 2.º | 2 | Nuevo en bloque C |
